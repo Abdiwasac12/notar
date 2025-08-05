@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id           String      @id @default(uuid())
+  name         String
+  phone        String
+  address      String
+  email        String?
+  image        String? // URL or path to image
+  participants Participant[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model Participant {
+  id           String      @id @default(uuid())
+  name         String
+  role         ParticipantRole
+  image        String? // URL or path to image
+  client       Client      @relation(fields: [clientId], references: [id])
+  clientId     String
+  agreements   AgreementParticipant[]
+}
+
+model Agreement {
+  id           String      @id @default(uuid())
+  title        String
+  subject      String
+  refNumber    String
+  date         DateTime
+  transactionDetails String
+  vehicleType  String?
+  modelYear    Int?
+  chassisNumber String?
+  plateNumber  String?
+  participants AgreementParticipant[]
+  notaryOfficer NotaryOfficer @relation(fields: [notaryOfficerId], references: [id])
+  notaryOfficerId String
+  status        AgreementStatus @default(ACTIVE)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model AgreementParticipant {
+  id             String      @id @default(uuid())
+  agreement      Agreement   @relation(fields: [agreementId], references: [id])
+  agreementId    String
+  participant    Participant @relation(fields: [participantId], references: [id])
+  participantId  String
+  role           ParticipantRole
+}
+
+model NotaryOfficer {
+  id           String      @id @default(uuid())
+  name         String
+  office       String
+  agreements   Agreement[]
+}
+
+enum ParticipantRole {
+  BUYER
+  SELLER
+  WITNESS
+  SURETY
+}
+
+enum AgreementStatus {
+  APPROVED           // Approved by notary or admin
+  IN_PROGRESS    // Being processed (e.g., signatures pending)
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
