@@ -29,7 +29,7 @@ export function EnhancedPrintAgreement({
   const handlePrint = useReactToPrint({
     contentRef: printRef,
     documentTitle: `${title}-${agreementRef || "Document"}`,
-    onBeforeGetContent: () => {
+    onBeforePrint: async () => {
       setIsPrinting(true);
       console.log("Preparing to print...");
     },

@@ -2,6 +2,9 @@ import { db } from "@/lib/db";
 import { format, subDays } from "date-fns";
 import ReportsClient from "./ReportsClient";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 // Types for our data
 interface AgreementStats {
   total: number;
@@ -95,15 +98,15 @@ async function getReportData() {
   }));
 
   // Notary breakdown
-  const notaryCount = agreements.reduce((acc, agreement) => {
+  const notaryCount = (agreements as any[]).reduce((acc, agreement) => {
     const notaryName = agreement.notaryOfficer?.name || "Unknown";
     acc[notaryName] = (acc[notaryName] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
 
   agreementStats.byNotary = Object.entries(notaryCount)
-    .map(([notary, count]) => ({ notary, count }))
-    .sort((a, b) => b.count - a.count)
+    .map(([notary, count]) => ({ notary, count: count as number }))
+    .sort((a, b) => (b.count as number) - (a.count as number))
     .slice(0, 5);
 
   // Process participant statistics

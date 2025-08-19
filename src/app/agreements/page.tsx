@@ -35,7 +35,9 @@ const AgreementsPage = async ({
 
   const query: Prisma.AgreementWhereInput = {
     ...(search ? { title: { contains: search, mode: "insensitive" } } : {}),
-    ...(status && status !== "ALL" ? { status } : {}),
+    ...(status && status !== "ALL"
+      ? { status: status as Agreement["status"] }
+      : {}),
   };
 
   const [data, count] = await db.$transaction([

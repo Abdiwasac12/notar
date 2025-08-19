@@ -98,10 +98,10 @@ const ParticipantsPage = async ({
       </CardHeader>
       <CardContent>
         <div className="overflow-x-auto">
-          <Table<Participant & { client: { id: string; name: string } }>
+          <Table<ParticipantList>
             columns={columns}
             renderRow={renderRow}
-            data={data}
+            data={data as ParticipantList[]}
           />
         </div>
         <Pagination count={count} itemsPerPage={ITEMS_PER_PAGE} />

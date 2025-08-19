@@ -5,7 +5,9 @@ import { Printer, Download } from "lucide-react";
 import { usePrint } from "@/hooks/usePrint";
 
 interface PrintButtonProps {
-  contentRef: React.RefObject<HTMLDivElement>;
+  contentRef:
+    | React.RefObject<HTMLDivElement>
+    | React.MutableRefObject<HTMLDivElement | null>;
   documentTitle?: string;
   variant?:
     | "default"
@@ -29,6 +31,7 @@ export function PrintButton({
 }: PrintButtonProps) {
   const { handlePrint } = usePrint({
     documentTitle,
+    contentRef,
     onBeforePrint: () => console.log("Preparing to print..."),
     onAfterPrint: () => console.log("Print completed"),
   });

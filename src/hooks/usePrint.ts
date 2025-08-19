@@ -3,6 +3,9 @@ import { useReactToPrint } from "react-to-print";
 
 interface UsePrintOptions {
   documentTitle?: string;
+  contentRef?:
+    | React.RefObject<HTMLDivElement>
+    | React.MutableRefObject<HTMLDivElement | null>;
   onBeforePrint?: () => void;
   onAfterPrint?: () => void;
   onPrintError?: (error: any) => void;
@@ -13,13 +16,14 @@ export function usePrint(options: UsePrintOptions = {}) {
 
   const {
     documentTitle = "Document",
+    contentRef,
     onBeforePrint,
     onAfterPrint,
     onPrintError,
   } = options;
 
   const handlePrint = useReactToPrint({
-    contentRef: printRef,
+    contentRef: (contentRef as React.RefObject<HTMLDivElement>) || printRef,
     documentTitle,
     pageStyle: `
       @media print {

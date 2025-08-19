@@ -112,7 +112,7 @@ const AgreementParticipantsPage = async ({
       <CardContent>
         {/* Mobile View - Cards */}
         <div className="grid gap-4 md:hidden">
-          {data.map((item) => (
+          {(data as AgreementParticipantList[]).map((item) => (
             <AgreementParticipantCard key={item.id} item={item} />
           ))}
         </div>

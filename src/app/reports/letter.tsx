@@ -2,6 +2,9 @@ import { db } from "@/lib/db";
 import { PrintButton } from "@/components/PrintButton";
 import React from "react";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 // Types reused from page.tsx
 interface AgreementStats {
   total: number;
